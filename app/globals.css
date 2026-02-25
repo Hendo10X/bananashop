@@ -125,31 +125,3 @@
     @apply bg-background text-foreground;
   }
 }
-
-/* Shop animations - 12 principles: easing, staging, timing */
-@layer components {
-  /* Product grid: blur others on hover (staging, slow in/out) */
-  [data-product-grid]:has([data-product-cell]:hover) [data-product-cell]:not(:hover) {
-    filter: blur(5px);
-  }
-  [data-product-cell] {
-    transition:
-      filter 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Category transition: blur in (follow-through, anticipation) */
-  @keyframes blur-in {
-    from {
-      filter: blur(10px);
-      opacity: 0.7;
-    }
-    to {
-      filter: blur(0);
-      opacity: 1;
-    }
-  }
-  [data-category-content] {
-    animation: blur-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-}
